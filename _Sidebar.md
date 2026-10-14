@@ -11,3 +11,5 @@
 - [Control-plane bootstrap and Calico networking](https://github.com/Sabareh/data-platform-lab/wiki/07-control-plane-and-calico)
 - [Progress and evidence register](https://github.com/Sabareh/data-platform-lab/wiki/progress)
 - [Screenshot evidence index](https://github.com/Sabareh/data-platform-lab/wiki/screenshots)
+
+- [First worker VM](https://github.com/Sabareh/data-platform-lab/wiki/08-first-worker-vm)

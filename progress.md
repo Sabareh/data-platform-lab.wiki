@@ -8,7 +8,7 @@ screenshots are embedded in the installation and first-boot guides. They show
 only the personal lab; credentials, cookie-bearing HTTP output and unrelated
 personal storage-cleanup material are not included.
 
-The [screenshot index](https://github.com/Sabareh/data-platform-lab/wiki/screenshots) lists all 28 included images, their
+The [screenshot index](https://github.com/Sabareh/data-platform-lab/wiki/screenshots) lists all 31 included images, their
 purposes and the reasons other supplied images were not published.
 
 | Milestone | Status | Evidence / limit |
@@ -37,7 +37,7 @@ purposes and the reasons other supplied images were not published.
 | RHEL registration | Reported verified | User confirmed interactive registration succeeded |
 | BaseOS and AppStream | Reported verified | User confirmed both enabled in dnf repolist |
 | Repository access | Reported verified | Metadata refresh and update check succeeded, including after subscription warning |
-| Worker VMs | Planned | No creation evidence yet |
+| First worker VM | Created and verified | lab-worker-01 Off, Generation 2, two CPUs, fixed 5120 MiB, 40 GB disk, lab switch; OS installation pending |
 | RHEL update | Verified | Running kernel 5.14.0-687.57.1.el9_8.x86_64 |
 | VM memory | Reported verified | Dynamic Memory disabled, startup 3072 MiB; guest about 2.6 GiB |
 | Swap | Verified after reboot | Swap 0B and zero active swap units |
@@ -48,10 +48,12 @@ purposes and the reasons other supplied images were not published.
 | Kubernetes packages | Verified | kubeadm/kubelet/kubectl 1.36.5; cri-tools 1.36.0; kubernetes-cni 1.9.1 |
 | Kubelet boot enablement | Verified | systemctl is-enabled returned enabled |
 | Runtime API checks | Verified | RuntimeReady true; NetworkReady false before CNI |
-| Cluster creation | Verified initialisation | Control-plane Pods Running; node NotReady and CoreDNS Pending before CNI |
+| Cluster creation | Verified initialisation | Control-plane Pods Running; initial NotReady/Pending resolved after CNI |
 | Calico host preparation | Verified | NetworkManager exclusions, VXLAN loaded, firewalld disabled/inactive |
 | Calico operator | Verified | 3.33.0 manifests; rollout succeeded and Pod 1/1 Running |
-| Calico networking | Prepared, not applied | VXLAN, BGP disabled, Pod CIDR 10.244.0.0/16; readiness pending |
+| Calico networking | Verified ready | Node Ready; Calico Available True, Progressing False, Degraded False; VXLAN/BGP/CIDR configuration observed |
+| CoreDNS | Verified | Both Pods 1/1 Running, zero restarts, Pod addresses 10.244.242.3 and .4 |
+| Pod DNS and cleanup | Reported verified | Internal and external lookups succeeded; temporary dns-check Pod deleted |
 | GitHub runner and local registry | Planned | Selected co-location on supporting RHEL VM outside Kubernetes |
 | Data/AI services and MCP | Planned | No deployments in the rebuilt lab |
 
@@ -81,6 +83,7 @@ root cause must remain unknown rather than being presented as a proven fix.
 
 ## Next step
 
-Apply the prepared Calico Installation and verify node, network and CoreDNS
-readiness. See [control-plane and Calico steps](https://github.com/Sabareh/data-platform-lab/wiki/07-control-plane-and-calico).
-Worker joins and [the runner/registry plan](https://github.com/Sabareh/data-platform-lab/wiki/06-ci-and-registry-plan) remain pending.
+Locate and attach the RHEL ISO to lab-worker-01, boot the installer and configure
+the worker. ISO attachment, OS installation and cluster join remain unconfirmed.
+See [first worker VM](https://github.com/Sabareh/data-platform-lab/wiki/08-first-worker-vm). Cross-node networking will be
+tested after a worker joins. The second worker and runner/registry VM remain planned.

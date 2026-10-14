@@ -10,8 +10,10 @@ etcd, controller manager, scheduler and kube-proxy were Running. The node was
 NotReady and both CoreDNS Pods were Pending before the Pod network was installed.
 The Calico 3.33.0 operator subsequently reached 1/1 Running with no restarts.
 
-The VXLAN Installation manifest is prepared, **not yet applied or verified**.
-Worker joins, workload networking and application deployments remain pending.
+Subsequent verification confirmed the node Ready, both CoreDNS Pods Running,
+and Calico Available with no degradation. The IP pool and internal/external
+Pod DNS lookups were reported correct. See the verification update below.
+Worker joins, cross-node connectivity and application deployments remain pending.
 The bootstrap-success screenshot contains a join token and is excluded from
 public evidence; the non-sensitive results above were transcribed instead.
 
@@ -147,7 +149,7 @@ Operator readiness alone does not establish Pod-network readiness.
 
 ![Calico operator ready](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/calico-operator-ready.png)
 
-## Next batch: configure VXLAN (pending execution)
+## Configure VXLAN (subsequently completed)
 
 Copy the contents of [the prepared Installation manifest](https://github.com/Sabareh/data-platform-lab/blob/main/infra/kubernetes/calico-installation.yaml)
 to `~/cluster-bootstrap/calico/calico-installation.yaml` in the VM.
@@ -184,7 +186,7 @@ sudo crictl info
 
 A timeout calls for inspecting events and operator status, not rerunning kubeadm
 init. Node Ready, RuntimeReady/NetworkReady true and healthy system Pods are
-targets, not results already observed. Cross-node connectivity requires workers
+targets that were subsequently met, as recorded below. Cross-node connectivity requires workers
 and later tests. Optional observability components are deferred.
 
 ## References
@@ -193,3 +195,54 @@ and later tests. Optional observability components are deferred.
 - [Operator installation](https://docs.tigera.io/calico/latest/getting-started/kubernetes/self-managed-onprem/onpremises)
 - [Installation API](https://docs.tigera.io/calico/latest/reference/installation/api)
 - [NetworkManager preparation](https://docs.tigera.io/calico/latest/operations/troubleshoot/troubleshooting#configure-networkmanager)
+
+## Verification update: networking ready
+
+Fresh terminal output showed lab-control-01 Ready, Kubernetes v1.36.5 and CRI-O
+1.36.7. Both CoreDNS Pods were 1/1 Running with zero restarts, at 10.244.242.3 and
+10.244.242.4. Calico reported Available True, Progressing False, Degraded False;
+IP pools and tiers also reported all objects available.
+
+Earlier FailedScheduling and connection-refused probe events were historical.
+The later Ready conditions and available components demonstrate recovery; no
+restart was required. Image downloads took time during startup.
+
+![CoreDNS recovered; old events remain visible](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/coredns-recovered.png)
+![Calico available and components ready](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/calico-available.png)
+
+The Installation resource confirms BGP Disabled, VXLAN encapsulation, Pod CIDR
+10.244.0.0/16, outgoing NAT Enabled and the Iptables dataplane.
+
+The original inspection command used the legacy `ippools.crd.projectcalico.org`
+resource and failed. This installation uses native v3 resources. Correct commands:
+
+```bash
+kubectl api-resources --api-group=projectcalico.org
+kubectl get ippools.projectcalico.org \
+  -o custom-columns='NAME:.metadata.name,CIDR:.spec.cidr,VXLAN:.spec.vxlanMode,IPIP:.spec.ipipMode,NAT:.spec.natOutgoing'
+```
+
+The user reported the resulting pool was correct. The API-name error was not a
+network failure. See [Calico native v3 CRDs](https://docs.tigera.io/calico/latest/operations/native-v3-crds).
+
+### Pod DNS test and cleanup
+
+A temporary BusyBox 1.37.0 Pod named dns-check in default used a control-plane
+NoSchedule toleration, without changing the node taint. Service-account token
+mounting was disabled; resource requests were 10m CPU/16Mi RAM and limits
+100m CPU/64Mi RAM. It ran sleep 3600 to allow these checks:
+
+```bash
+kubectl exec -n default dns-check -- cat /etc/resolv.conf
+kubectl exec -n default dns-check -- nslookup kubernetes.default.svc.cluster.local
+kubectl exec -n default dns-check -- nslookup www.redhat.com
+kubectl delete pod dns-check -n default --ignore-not-found=true
+kubectl get pod dns-check -n default --ignore-not-found=true
+```
+
+Both internal and external DNS lookups succeeded, and deletion was confirmed
+by the user. Full lookup answers were not supplied, so no specific resolved
+addresses are claimed. These checks verify single-node Pod DNS, not cross-node
+VXLAN traffic or network-policy enforcement.
+
+Next: [create and install the first worker](https://github.com/Sabareh/data-platform-lab/wiki/08-first-worker-vm).

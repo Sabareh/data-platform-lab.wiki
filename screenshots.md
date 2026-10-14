@@ -1,6 +1,6 @@
 # Screenshot evidence index
 
-Twenty-eight screenshots from the current Hyper-V/RHEL rebuild are preserved
+Thirty-one screenshots from the current Hyper-V/RHEL rebuild are preserved
 unchanged under `docs/images/` and embedded beside the relevant explanations.
 They include intermediate states and failures, not just successful outcomes.
 
@@ -80,4 +80,15 @@ Six further originals are embedded in [the control-plane guide](https://github.c
 
 The 15:12:54 bootstrap-success screenshot is excluded because it contains a join
 token. Only non-sensitive results are transcribed. No token revocation is claimed.
-Calico network readiness is not yet evidenced.
+Calico network readiness is evidenced in the subsequent update below.
+
+## Network recovery and worker preparation
+
+| Screenshot | Evidence |
+| --- | --- |
+| [CoreDNS recovery](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/coredns-recovered.png) | Ready conditions True despite older scheduling and probe warnings |
+| [Calico available](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/calico-available.png) | Available True, components ready; old startup events retained |
+| [Worker host capacity](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/worker-host-capacity.png) | Capacity and switch checks before worker creation |
+
+Worker creation/settings were supplied as text, not a screenshot. Pod DNS success
+and test-Pod deletion were user-reported. No installer-boot result was supplied.

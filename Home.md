@@ -4,7 +4,7 @@ Practical build guides and evidence for the personal Hyper-V, RHEL and Kubernete
 
 ## Current status
 
-Kubernetes 1.36.5 is initialised and the Calico operator is ready. VXLAN configuration is prepared; application and network readiness await verification. Worker VMs and the runner/registry VM remain planned.
+The control plane and Calico are ready, both CoreDNS Pods are Running, and Pod DNS tests succeeded. The first worker VM is created with fixed 5 GB RAM and two CPUs; ISO attachment and RHEL installation await confirmation.
 
 ## Guides and evidence
 
@@ -16,11 +16,13 @@ Kubernetes 1.36.5 is initialised and the Calico operator is ready. VXLAN configu
 - [Preparing the first RHEL Kubernetes node](https://github.com/Sabareh/data-platform-lab/wiki/05-kubernetes-node-preparation)
 - [CI and local registry plan](https://github.com/Sabareh/data-platform-lab/wiki/06-ci-and-registry-plan)
 - [Control-plane bootstrap and Calico networking](https://github.com/Sabareh/data-platform-lab/wiki/07-control-plane-and-calico)
+- [First worker VM](https://github.com/Sabareh/data-platform-lab/wiki/08-first-worker-vm)
 - [Progress and evidence register](https://github.com/Sabareh/data-platform-lab/wiki/progress)
 - [Screenshot evidence index](https://github.com/Sabareh/data-platform-lab/wiki/screenshots)
 
-The screenshot index contains 28 reviewed images. Historical failures and intermediate states are labelled; credentials and join tokens are excluded.
+The screenshot index contains 31 reviewed images. Historical failures and intermediate states are labelled; credentials and join tokens are excluded.
 
 ## Maintaining this Wiki
 
 Edit pages here, or clone `https://github.com/Sabareh/data-platform-lab.wiki.git`. Keep verified results separate from planned steps and review screenshots before publishing.
+
