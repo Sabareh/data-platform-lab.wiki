@@ -1,8 +1,6 @@
 # Data Platform Lab
 
-[Home](
-https://github.com/Sabareh/data-platform-lab/wiki
-)
+[Home](https://github.com/Sabareh/data-platform-lab/wiki)
 
 - [Windows Git and GitHub foundation](https://github.com/Sabareh/data-platform-lab/wiki/01-repository-foundation)
 - [Hyper-V network foundation](https://github.com/Sabareh/data-platform-lab/wiki/02-hyperv-network)

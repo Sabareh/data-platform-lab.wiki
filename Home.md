@@ -8,7 +8,6 @@ Kubernetes 1.36.5 is initialised and the Calico operator is ready. VXLAN configu
 
 ## Guides and evidence
 
-)
 
 - [Windows Git and GitHub foundation](https://github.com/Sabareh/data-platform-lab/wiki/01-repository-foundation)
 - [Hyper-V network foundation](https://github.com/Sabareh/data-platform-lab/wiki/02-hyperv-network)
