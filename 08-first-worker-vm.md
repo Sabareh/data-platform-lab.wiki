@@ -331,8 +331,9 @@ systemctl is-enabled kubelet
 systemctl is-active kubelet
 ```
 
-The user reported both nodes Ready. Kubelet boot enablement was instructed after
-the warning, but its output and a post-join reboot are not separately evidenced.
+The user reported both nodes Ready. Subsequent reboot recovery verified both
+nodes Ready, Calico available, and worker 01 kubelet, CRI-O and chrony enabled
+and active. Swap remained off. See the second-worker guide for recovery captures.
 
 ## Cross-node Pod, DNS and Service tests (passed)
 
@@ -464,8 +465,8 @@ Worker-only EndpointSlice, HTTP in both directions, Service DNS request and name
 
 ![Cross-node networking and cleanup](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/cross-node-network-tests.png)
 
-## Next steps
+## Subsequent milestone
 
-Confirm kubelet boot enablement and post-join reboot recovery, then continue with
-the planned second worker or supporting GitHub runner/local registry VM. Neither
-is claimed complete.
+Worker 01 boot enablement and post-join recovery are now verified. Worker 02
+has also joined, and worker-to-worker networking passed. Continue with the
+[second-worker guide](https://github.com/Sabareh/data-platform-lab/wiki/09-second-worker-vm).

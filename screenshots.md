@@ -1,6 +1,6 @@
 # Screenshot evidence index
 
-Thirty-nine screenshots from the current Hyper-V/RHEL rebuild are preserved
+Fifty-one screenshots from the current Hyper-V/RHEL rebuild are preserved
 unchanged under the Wiki's `images/` directory and embedded beside the relevant explanations.
 They include intermediate states and failures, not just successful outcomes.
 
@@ -118,3 +118,24 @@ See [the worker guide](https://github.com/Sabareh/data-platform-lab/wiki/08-firs
 | [Cross-node networking and cleanup](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/cross-node-network-tests.png) | Worker-only EndpointSlice, HTTP in both directions, Service DNS request and namespace deletion |
 
 Join-command and join-success screenshots containing bootstrap tokens are excluded. No token revocation is claimed. Final node readiness and successful post-reboot swap checks are user-reported; they are not invented screenshot evidence.
+
+## Reboot recovery and second worker - 2026-10-15
+
+Twelve additional original screenshots, unchanged, accompany the [second-worker guide](https://github.com/Sabareh/data-platform-lab/wiki/09-second-worker-vm).
+
+| Screenshot | Evidence |
+| --- | --- |
+| [Two-node reboot recovery](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/cluster-reboot-recovery.png) | Both nodes Ready and Calico available after laptop shutdown |
+| [Worker 01 boot services](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/worker1-reboot-services.png) | kubelet, CRI-O and chrony enabled/active, no swap and VXLAN route |
+| [Worker 02 VM configuration](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/worker2-vm-configuration.png) | Generation 2, two CPUs, fixed 5120 MiB, switch and ISO |
+| [Worker 02 first boot](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/worker2-first-boot.png) | RHEL 9.8, hostname, RAM, 40 GB disk and sudo; initial Ethernet address absent |
+| [Inactive worker network](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/worker2-inactive-network.png) | No address or routes; only loopback active; profile lookup failed |
+| [Worker network repaired](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/worker2-network-repaired.png) | Corrected profile activates at 192.168.200.12 with default route |
+| [Worker upgrade complete](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/worker2-upgrade-complete.png) | DNF Complete and kernel 5.14.0-687.58.1 installed |
+| [Worker post-upgrade checks](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/worker2-post-upgrade-reboot.png) | Updated kernel running, network retained and clock synchronised; swap still active historically |
+| [Swap and network preparation](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/worker2-swap-and-network-setup.png) | fstab validation passed; modules, sysctls and NetworkManager exclusions configured |
+| [Prerequisites after reboot](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/worker2-prerequisites-after-reboot.png) | Swap 0B, modules present, sysctls 1, SELinux Enforcing and cgroup v2; firewalld active before later setup |
+| [Three-node cluster ready](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/three-node-cluster-ready.png) | Worker 02 transitions to Ready; Calico available; runtime and network ready, services enabled/active |
+| [Worker-to-worker DNS and Service](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/worker-to-worker-dns-service.png) | DNS answers, worker-02-only endpoint 10.244.18.66 and HTTP response net-lab-worker-02 |
+
+Worker 02 registration identifiers, HTTP cookies and token-bearing join captures are excluded. Later captures show join results without the token-bearing command. Test cleanup is user-confirmed rather than visible in the final capture.

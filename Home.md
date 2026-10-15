@@ -4,7 +4,7 @@ Practical build guides and evidence for the personal Hyper-V, RHEL and Kubernete
 
 ## Current status
 
-The first worker has joined the Kubernetes cluster. Both nodes are reported Ready. Cross-node HTTP in both directions, internal/external DNS and worker-only Service routing passed; the temporary test namespace was deleted. RHEL updates and persistent swap disablement are complete. The second worker and supporting GitHub runner/local registry VM remain planned.
+The cluster now has one control plane and two workers, all verified Ready. Calico is available, and worker-to-worker Pod HTTP, DNS and Service tests passed. The temporary test namespace was deleted (user-confirmed). The supporting GitHub runner/local registry VM remains planned.
 
 ## Guides and evidence
 
@@ -17,10 +17,11 @@ The first worker has joined the Kubernetes cluster. Both nodes are reported Read
 - [CI and local registry plan](https://github.com/Sabareh/data-platform-lab/wiki/06-ci-and-registry-plan)
 - [Control-plane bootstrap and Calico networking](https://github.com/Sabareh/data-platform-lab/wiki/07-control-plane-and-calico)
 - [First worker VM](https://github.com/Sabareh/data-platform-lab/wiki/08-first-worker-vm)
+- [Second worker and worker-to-worker tests](https://github.com/Sabareh/data-platform-lab/wiki/09-second-worker-vm)
 - [Progress and evidence register](https://github.com/Sabareh/data-platform-lab/wiki/progress)
 - [Screenshot evidence index](https://github.com/Sabareh/data-platform-lab/wiki/screenshots)
 
-The screenshot index contains 39 reviewed images. Historical failures and intermediate states are labelled; credentials and join tokens are excluded.
+The screenshot index contains 51 reviewed images. Historical failures and intermediate states are labelled; credentials and join tokens are excluded.
 
 ## Maintaining this Wiki
 

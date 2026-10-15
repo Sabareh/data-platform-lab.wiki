@@ -8,7 +8,7 @@ screenshots are embedded in the installation and first-boot guides. They show
 only the personal lab; credentials, cookie-bearing HTTP output and unrelated
 personal storage-cleanup material are not included.
 
-The [screenshot index](https://github.com/Sabareh/data-platform-lab/wiki/screenshots) lists all 39 included images, their
+The [screenshot index](https://github.com/Sabareh/data-platform-lab/wiki/screenshots) lists all 51 included images, their
 purposes and the reasons other supplied images were not published.
 
 | Milestone | Status | Evidence / limit |
@@ -67,6 +67,21 @@ purposes and the reasons other supplied images were not published.
 | Network test cleanup | Verified | network-check namespace deleted; final two-node Ready state user-reported |
 | Data/AI services and MCP | Planned | No deployments in the rebuilt lab |
 
+## Second worker and reboot recovery - 2026-10-15
+
+| Milestone | Status | Evidence / limit |
+| --- | --- | --- |
+| Existing two-node reboot recovery | Verified | Both Ready; Calico available; worker 01 services enabled/active and swap off |
+| Worker 02 VM and RHEL | Verified | Gen 2, 2 CPUs, fixed 5120 MiB, 40 GB disk; installed RHEL 9.8 boot |
+| Worker 02 network repair | Verified | Named profile, 192.168.200.12/24 and gateway .1; retained after reboot |
+| Worker 02 registration and update | Verified | Registration and cache completed privately; DNF Complete and updated running kernel captured |
+| Worker 02 swap and networking | Verified after reboot | Swap 0B; three modules loaded and sysctls 1; SELinux Enforcing, cgroup v2 |
+| Worker 02 join and readiness | Verified | Three Ready nodes; kubelet/CRI-O enabled/active; runtime and network ready |
+| Worker-to-worker HTTP | User-confirmed | Both direct Pod-IP directions passed |
+| Worker DNS and Service | Verified / reported | Both-node DNS user-confirmed; worker 02 DNS and uniquely selected Service endpoint/response visible |
+| Test cleanup | User-confirmed | worker-network-check deleted; all three nodes remain Ready |
+| Worker 02 post-join reboot | Pending | Earlier prerequisite reboot is verified, but not a reboot after joining |
+
 ## Resolved symptom, unknown cause
 
 Switch creation initially failed with `0x800700B7`. Read-only switch, adapter
@@ -93,7 +108,6 @@ root cause must remain unknown rather than being presented as a proven fix.
 
 ## Next step
 
-Confirm worker kubelet boot enablement (the join warned it was disabled) and
-post-join reboot recovery. Cross-node HTTP, DNS and Service tests have passed;
-the test namespace is deleted. The second worker and runner/registry VM remain
-planned. See [first worker VM](https://github.com/Sabareh/data-platform-lab/wiki/08-first-worker-vm).
+Verify worker 02 post-join reboot recovery. The three-node cluster and worker
+networking tests are complete; the GitHub runner/local registry VM remains
+planned. See [second worker](https://github.com/Sabareh/data-platform-lab/wiki/09-second-worker-vm).

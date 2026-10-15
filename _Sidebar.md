@@ -13,3 +13,4 @@
 - [Screenshot evidence index](https://github.com/Sabareh/data-platform-lab/wiki/screenshots)
 
 - [First worker VM](https://github.com/Sabareh/data-platform-lab/wiki/08-first-worker-vm)
+- [Second worker and worker-to-worker tests](https://github.com/Sabareh/data-platform-lab/wiki/09-second-worker-vm)
