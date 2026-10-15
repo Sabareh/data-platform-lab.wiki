@@ -1,6 +1,6 @@
 # Progress and evidence register
 
-Updated: 2026-10-14 (Africa/Nairobi).
+Updated: 2026-10-15 (Africa/Nairobi).
 
 This register records user-shared terminal output and completion reports.
 It is not an independent live audit of the Hyper-V host. Selected original
@@ -8,7 +8,7 @@ screenshots are embedded in the installation and first-boot guides. They show
 only the personal lab; credentials, cookie-bearing HTTP output and unrelated
 personal storage-cleanup material are not included.
 
-The [screenshot index](https://github.com/Sabareh/data-platform-lab/wiki/screenshots) lists all 31 included images, their
+The [screenshot index](https://github.com/Sabareh/data-platform-lab/wiki/screenshots) lists all 33 included images, their
 purposes and the reasons other supplied images were not published.
 
 | Milestone | Status | Evidence / limit |
@@ -37,7 +37,7 @@ purposes and the reasons other supplied images were not published.
 | RHEL registration | Reported verified | User confirmed interactive registration succeeded |
 | BaseOS and AppStream | Reported verified | User confirmed both enabled in dnf repolist |
 | Repository access | Reported verified | Metadata refresh and update check succeeded, including after subscription warning |
-| First worker VM | Created and verified | lab-worker-01 Off, Generation 2, two CPUs, fixed 5120 MiB, 40 GB disk, lab switch; OS installation pending |
+| First worker VM | Created and verified | Generation 2, two CPUs, fixed 5120 MiB, 40 GB disk; RHEL 9.8 installed and booted |
 | RHEL update | Verified | Running kernel 5.14.0-687.57.1.el9_8.x86_64 |
 | VM memory | Reported verified | Dynamic Memory disabled, startup 3072 MiB; guest about 2.6 GiB |
 | Swap | Verified after reboot | Swap 0B and zero active swap units |
@@ -55,6 +55,10 @@ purposes and the reasons other supplied images were not published.
 | CoreDNS | Verified | Both Pods 1/1 Running, zero restarts, Pod addresses 10.244.242.3 and .4 |
 | Pod DNS and cleanup | Reported verified | Internal and external lookups succeeded; temporary dns-check Pod deleted |
 | GitHub runner and local registry | Planned | Selected co-location on supporting RHEL VM outside Kubernetes |
+| Worker networking | Verified repaired | Dedicated lab-worker-eth0 profile active, gateway reachable, DNS and HTTPS successful; reboot persistence pending |
+| Worker time sync | Verified | Selected NTP source, Leap Normal, clock synchronised yes |
+| Worker registration | Verified in private screenshot | Second attempt succeeded; identifying output excluded from publication |
+| Worker OS update | In progress, user-reported | DNF completion and new running kernel not yet verified |
 | Data/AI services and MCP | Planned | No deployments in the rebuilt lab |
 
 ## Resolved symptom, unknown cause
@@ -83,7 +87,7 @@ root cause must remain unknown rather than being presented as a proven fix.
 
 ## Next step
 
-Locate and attach the RHEL ISO to lab-worker-01, boot the installer and configure
-the worker. ISO attachment, OS installation and cluster join remain unconfirmed.
-See [first worker VM](https://github.com/Sabareh/data-platform-lab/wiki/08-first-worker-vm). Cross-node networking will be
-tested after a worker joins. The second worker and runner/registry VM remain planned.
+Finish the worker package update, reboot and verify its kernel and network
+persistence. Then prepare swap, kernel networking, CRI-O and Kubernetes tools
+before joining the cluster. See [first worker VM](https://github.com/Sabareh/data-platform-lab/wiki/08-first-worker-vm).
+Cross-node networking remains untested; the second worker and runner/registry VM remain planned.

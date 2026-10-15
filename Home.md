@@ -4,7 +4,7 @@ Practical build guides and evidence for the personal Hyper-V, RHEL and Kubernete
 
 ## Current status
 
-The control plane and Calico are ready, both CoreDNS Pods are Running, and Pod DNS tests succeeded. The first worker VM is created with fixed 5 GB RAM and two CPUs; ISO attachment and RHEL installation await confirmation.
+The control plane and Calico are ready, both CoreDNS Pods are Running, and Pod DNS tests succeeded. The first worker is running RHEL 9.8 with fixed 5 GB RAM and two CPUs. Its network is repaired, clock synchronised and Red Hat registration complete; package updating is in progress. Kubernetes join remains pending.
 
 ## Guides and evidence
 
@@ -20,7 +20,7 @@ The control plane and Calico are ready, both CoreDNS Pods are Running, and Pod D
 - [Progress and evidence register](https://github.com/Sabareh/data-platform-lab/wiki/progress)
 - [Screenshot evidence index](https://github.com/Sabareh/data-platform-lab/wiki/screenshots)
 
-The screenshot index contains 31 reviewed images. Historical failures and intermediate states are labelled; credentials and join tokens are excluded.
+The screenshot index contains 33 reviewed images. Historical failures and intermediate states are labelled; credentials and join tokens are excluded.
 
 ## Maintaining this Wiki
 

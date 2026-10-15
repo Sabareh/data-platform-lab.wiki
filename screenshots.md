@@ -1,6 +1,6 @@
 # Screenshot evidence index
 
-Thirty-one screenshots from the current Hyper-V/RHEL rebuild are preserved
+Thirty-three screenshots from the current Hyper-V/RHEL rebuild are preserved
 unchanged under `docs/images/` and embedded beside the relevant explanations.
 They include intermediate states and failures, not just successful outcomes.
 
@@ -91,4 +91,16 @@ Calico network readiness is evidenced in the subsequent update below.
 | [Worker host capacity](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/worker-host-capacity.png) | Capacity and switch checks before worker creation |
 
 Worker creation/settings were supplied as text, not a screenshot. Pod DNS success
-and test-Pod deletion were user-reported. No installer-boot result was supplied.
+and test-Pod deletion were user-reported. Installer boot and installation were confirmed in the subsequent worker update below.
+
+## Worker first boot and network repair � 2026-10-15 update
+
+| Screenshot | Evidence |
+| --- | --- |
+| [Worker first boot](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/worker-first-boot.png) | RHEL 9.8, hostname, guest RAM/swap and sudo access |
+| [Inactive Ethernet profile](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/worker-network-profile-inactive.png) | Later missing IPv4 address, routes and active Ethernet connection |
+
+These two supplied originals were reviewed and preserved unchanged. The later
+HTTPS screenshot contains cookies, and registration screenshots contain account
+and system identifiers; their outcomes are documented in text instead. Package
+update completion and post-update reboot have not yet been evidenced.
