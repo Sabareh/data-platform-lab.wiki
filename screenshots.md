@@ -1,7 +1,7 @@
 # Screenshot evidence index
 
-Thirty-three screenshots from the current Hyper-V/RHEL rebuild are preserved
-unchanged under `docs/images/` and embedded beside the relevant explanations.
+Thirty-nine screenshots from the current Hyper-V/RHEL rebuild are preserved
+unchanged under the Wiki's `images/` directory and embedded beside the relevant explanations.
 They include intermediate states and failures, not just successful outcomes.
 
 ## Installation sequence
@@ -102,5 +102,19 @@ and test-Pod deletion were user-reported. Installer boot and installation were c
 
 These two supplied originals were reviewed and preserved unchanged. The later
 HTTPS screenshot contains cookies, and registration screenshots contain account
-and system identifiers; their outcomes are documented in text instead. Package
-update completion and post-update reboot have not yet been evidenced.
+and system identifiers; their outcomes are documented in text instead. Package update completion and post-update reboot were confirmed in the subsequent update below.
+
+## Worker preparation and cross-node tests - 2026-10-15
+
+See [the worker guide](https://github.com/Sabareh/data-platform-lab/wiki/08-first-worker-vm). Six further original screenshots are preserved unchanged.
+
+| Screenshot | Evidence |
+| --- | --- |
+| [Worker upgrade complete](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/worker-upgrade-complete.png) | DNF Complete and newly installed kernel 5.14.0-687.58.1.el9_8.x86_64 |
+| [Worker kernel networking](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/worker-kernel-networking.png) | Modules loaded, forwarding enabled, Ethernet route, SELinux Enforcing and cgroup v2; firewalld still active at this historical point |
+| [Worker CRI-O started](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/worker-crio-started.png) | Service startup completed; a truncated warning is not interpreted as a verified diagnosis |
+| [Worker runtime ready](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/worker-runtime-ready.png) | RuntimeReady true and NetworkReady false before joining and Calico setup |
+| [Worker DNS and initial Service test](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/worker-dns-and-service.png) | Internal and external worker DNS succeed; initial Service selector was subsequently corrected |
+| [Cross-node networking and cleanup](https://raw.githubusercontent.com/wiki/Sabareh/data-platform-lab/images/cross-node-network-tests.png) | Worker-only EndpointSlice, HTTP in both directions, Service DNS request and namespace deletion |
+
+Join-command and join-success screenshots containing bootstrap tokens are excluded. No token revocation is claimed. Final node readiness and successful post-reboot swap checks are user-reported; they are not invented screenshot evidence.

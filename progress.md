@@ -8,7 +8,7 @@ screenshots are embedded in the installation and first-boot guides. They show
 only the personal lab; credentials, cookie-bearing HTTP output and unrelated
 personal storage-cleanup material are not included.
 
-The [screenshot index](https://github.com/Sabareh/data-platform-lab/wiki/screenshots) lists all 33 included images, their
+The [screenshot index](https://github.com/Sabareh/data-platform-lab/wiki/screenshots) lists all 39 included images, their
 purposes and the reasons other supplied images were not published.
 
 | Milestone | Status | Evidence / limit |
@@ -55,10 +55,16 @@ purposes and the reasons other supplied images were not published.
 | CoreDNS | Verified | Both Pods 1/1 Running, zero restarts, Pod addresses 10.244.242.3 and .4 |
 | Pod DNS and cleanup | Reported verified | Internal and external lookups succeeded; temporary dns-check Pod deleted |
 | GitHub runner and local registry | Planned | Selected co-location on supporting RHEL VM outside Kubernetes |
-| Worker networking | Verified repaired | Dedicated lab-worker-eth0 profile active, gateway reachable, DNS and HTTPS successful; reboot persistence pending |
+| Worker networking | Verified repaired | Dedicated lab-worker-eth0 profile active, gateway reachable, DNS and HTTPS successful; reboot persistence user-confirmed |
 | Worker time sync | Verified | Selected NTP source, Leap Normal, clock synchronised yes |
 | Worker registration | Verified in private screenshot | Second attempt succeeded; identifying output excluded from publication |
-| Worker OS update | In progress, user-reported | DNF completion and new running kernel not yet verified |
+| Worker OS update | Completed | DNF Complete; kernel 5.14.0-687.58.1 installed; reboot checks user-confirmed |
+| Worker swap | Reported verified after reboot | Swap stayed off |
+| Worker modules and runtime | Verified | overlay, br_netfilter, vxlan; sysctls 1; CRI-O startup and RuntimeReady true |
+| Worker cluster join | Verified in private screenshot | Join succeeded; token-bearing capture excluded; both nodes Ready user-reported |
+| Cross-node Pod HTTP | Verified in screenshot | Both directions returned the destination Pod hostname |
+| Cross-node Service and DNS | Verified / reported | Worker DNS visible; both-node DNS user-confirmed; corrected worker-only EndpointSlice and Service HTTP verified |
+| Network test cleanup | Verified | network-check namespace deleted; final two-node Ready state user-reported |
 | Data/AI services and MCP | Planned | No deployments in the rebuilt lab |
 
 ## Resolved symptom, unknown cause
@@ -87,7 +93,7 @@ root cause must remain unknown rather than being presented as a proven fix.
 
 ## Next step
 
-Finish the worker package update, reboot and verify its kernel and network
-persistence. Then prepare swap, kernel networking, CRI-O and Kubernetes tools
-before joining the cluster. See [first worker VM](https://github.com/Sabareh/data-platform-lab/wiki/08-first-worker-vm).
-Cross-node networking remains untested; the second worker and runner/registry VM remain planned.
+Confirm worker kubelet boot enablement (the join warned it was disabled) and
+post-join reboot recovery. Cross-node HTTP, DNS and Service tests have passed;
+the test namespace is deleted. The second worker and runner/registry VM remain
+planned. See [first worker VM](https://github.com/Sabareh/data-platform-lab/wiki/08-first-worker-vm).
